@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Help & Support — IDEease Portal</title>
+
+  <!-- font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-start: #f3eefe;
+      --bg-end: #fdf3f7;
+      --accent-1: #6b46ff; /* purple */
+      --accent-2: #5b8cff; /* blue */
+      --accent-3: #ff6b9a; /* pink */
+      --card-bg: #ffffff;
+      --muted: #6b7280;
+      --radius: 14px;
+      --shadow-soft: 0 10px 30px rgba(16,24,40,0.06);
+      --shadow-light: 0 6px 18px rgba(16,24,40,0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html,body{ height:100%; margin:0; font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto; color:#0f1724; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+    body{
+      background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      display:flex;
+      justify-content:center;
+      padding:36px 20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:1150px;
+    }
+
+    /* NAVBAR */
+    header.navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:14px 6px;
+      margin-bottom:26px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-top: -15px;
+    }
+    .cap{
+      width:43px; height:43px; display:inline-grid; place-items:center;
+      background:linear-gradient(135deg,#fff,#f3f3ff);
+      border-radius:8px; box-shadow:var(--shadow-light);
+      font-weight:700; color:var(--accent-1);
+    }
+    .brand h3{ margin:0; font-size:30px; font-weight:600; }
+    .brand p{ margin:0; font-size:17px; color:var(--muted); }
+
+    nav.top-links{ display:flex; gap:18px; align-items:center; font-weight:500; }
+    nav.top-links a{ text-decoration:none; color:var(--muted); font-size:14px; padding:6px 8px; border-radius:8px; }
+    nav.top-links a.active{ color:var(--accent-1); font-weight:600; background:rgba(107,70,255,0.06); }
+
+    /* HERO / title */
+    .hero{
+      text-align:center;
+      margin-bottom:28px;
+    }
+    .hero .icon{
+      width:56px; height:56px; margin:0 auto 14px; display:grid; place-items:center;
+      border-radius:12px; background:linear-gradient(180deg,rgba(107,70,255,0.12),rgba(91,140,255,0.06));
+      box-shadow:var(--shadow-light);
+    }
+    .hero h1{ font-size:36px; margin:6px 0; letter-spacing:-0.02em; }
+    .hero p{ margin:6px 0 0; color:var(--muted); max-width:720px; margin-left:auto; margin-right:auto; }
+
+    .hero svg{
+    margin-bottom: -100px;
+    }
+
+    /* Support cards row */
+    .cards-row{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin:30px 0;
+    }
+
+    .support-card{
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:var(--shadow-soft);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .support-card:hover{ transform:translateY(-6px); box-shadow:0 20px 40px rgba(16,24,40,0.08); }
+    .card-top{ display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; }
+    .card-top .badge{
+      width:44px; height:44px; border-radius:10px; display:grid; place-items:center; color:white; font-weight:700;
+      box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+    }
+    .badge.phone{ background:linear-gradient(180deg,var(--accent-2),#3777ff); }
+    .badge.email{ background:linear-gradient(180deg,var(--accent-1),#9050ff); }
+    .badge.chat{ background:linear-gradient(180deg,var(--accent-3),#ff4f86); }
+    .card h4{ margin:0; font-size:16px; }
+    .card small.desc{ display:block; color:var(--muted); margin-top:6px; font-size:13px; }
+
+    .phone-num{ margin-top:12px; font-weight:700; color:var(--accent-2); font-size:18px; }
+    .email-link{ margin-top:12px; color:var(--accent-1); font-weight:600; text-decoration:none; display:inline-block; }
+    .card .cta{ margin-top:14px; display:inline-block; padding:9px 14px; border-radius:10px; border:none; cursor:pointer; background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:white; font-weight:600; box-shadow:0 8px 20px rgba(91,140,255,0.14); }
+
+    .muted-xs{ display:block; color:var(--muted); font-size:12px; margin-top:8px; }
+
+    /* FAQ */
+    .faq{
+      margin:36px 0;
+      text-align:center;
+    }
+    .faq h2{ margin-bottom:6px; font-size:22px; }
+    .faq p.lead{ color:var(--muted); margin-bottom:18px; }
+
+    .accordion{
+      max-width:880px;
+      margin:0 auto;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .acc-item{
+      background:var(--card-bg);
+      border-radius:12px;
+      padding:14px 16px;
+      border:1px solid rgba(15,23,42,0.04);
+      box-shadow:var(--shadow-soft);
+      overflow:hidden;
+    }
+    .acc-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      cursor:pointer;
+    }
+    .acc-head h5{ margin:0; font-size:15px; }
+    .chev{ width:28px; height:28px; display:grid; place-items:center; border-radius:8px; color:var(--muted); background:linear-gradient(180deg,#fff,#fbfbff); }
+
+    .acc-body{ margin-top:12px; color:var(--muted); font-size:14px; line-height:1.6; display:none; }
+
+    /* Additional resources */
+    .resources{
+      margin-top:34px;
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:var(--shadow-soft);
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .res-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .res-btn{
+      display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:10px; background: #fbfbff; border:1px solid rgba(15,23,42,0.04);
+      cursor:pointer; font-weight:600; color:#111827;
+    }
+
+    /* CTA Footer */
+    .cta-hero{
+      margin-top:36px;
+      background:linear-gradient(90deg,#6b46ff,#5b8cff);
+      color:white; padding:34px; border-radius:20px; box-shadow:0 20px 60px rgba(91,140,255,0.12);
+      display:flex; flex-direction:column; align-items:center; gap:16px;
+    }
+    .cta-hero h3{ margin:0; font-size:20px; }
+    .cta-row{ display:flex; gap:12px; margin-top:6px; }
+    .btn-light{ background:white; color:#2b2b2b; padding:10px 16px; border-radius:10px; border:none; font-weight:600; cursor:pointer; }
+    .btn-dark{ background:rgba(13,24,58,0.95); color:white; padding:10px 16px; border-radius:10px; border:none; font-weight:600; cursor:pointer; box-shadow:0 8px 20px rgba(11,30,89,0.25); }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .cards-row{ grid-template-columns:1fr; }
+      .res-grid{ grid-template-columns:1fr; }
+      .stat-caps{ display:none; }
+      .hero h1{ font-size:28px; }
+    }
+    @media (max-width:520px){
+      .container{ padding:0 10px; }
+      header.navbar{ flex-direction:column; gap:12px; align-items:flex-start; }
+      nav.top-links{ gap:10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- NAV -->
+    <header class="navbar" role="banner">
+      <div class="brand">
+        <div class="cap" aria-hidden="true">🎓</div>
+        <div>
+          <h3>IDEease Portal</h3>
+          <p>Student Services</p>
+        </div>
+      </div>
+
+      <nav class="top-links" aria-label="Top navigation">
+        <a href="dashboard.html" class="">Dashboard</a>
+        <a href="help&support.html" class="active">Help & Support</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="help-title">
+      <div class="icon" aria-hidden="true">
+        <!-- headset icon -->
+        <svg width="28" height="28" viewBox="0 0 24 24">
+          <img src="svg.png">
+        </svg>
+      </div>
+
+      <h1 id="help-title">Help & Support</h1>
+      <p>We're here to help! Find answers to common questions or reach out to our support team.</p>
+    </section>
+
+    <!-- Support cards -->
+    <section class="cards-row" aria-label="Support options">
+      <article class="support-card card">
+        <div class="card-top">
+          <div class="badge phone" aria-hidden="true">📞</div>
+          <div>
+            <h4>Phone Support</h4>
+            <small class="desc">Speak directly with our support team</small>
+          </div>
+        </div>
+        <div class="phone-num">0912356789</div>
+        <small class="muted-xs">Mon–Fri: 8AM – 8PM </small>
+      </article>
+
+      <article class="support-card card">
+        <div class="card-top">
+          <div class="badge email" aria-hidden="true">✉️</div>
+          <div>
+            <h4>Email Support</h4>
+            <small class="desc">Send us a detailed message</small>
+          </div>
+        </div>
+        <a class="email-link" href="mailto:support@studentportal.edu">support@studentportal.edu</a>
+        <small class="muted-xs">Response within 24 hours</small>
+      </article>
+
+      <article class="support-card card">
+        <div class="card-top">
+          <div class="badge chat" aria-hidden="true">💬</div>
+          <div>
+            <h4>Live Chat</h4>
+            <small class="desc">Get instant help from our team</small>
+          </div>
+        </div>
+        <button class="cta" onclick="alert('Starting chat...')">Start Chat</button>
+        <small class="muted-xs">Average wait: 2 minutes</small>
+      </article>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently Asked Questions</h2>
+      <p class="lead">Quick answers to common questions about your student ID</p>
+
+      <div class="accordion" id="accordion">
+        <!-- item -->
+        <div class="acc-item">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <h5>How do I activate my student ID card?</h5>
+            <div class="chev">▾</div>
+          </div>
+          <div class="acc-body">To activate your student ID, visit the student services desk or follow the activation link sent to your university email. Activation typically takes a few minutes.</div>
+        </div>
+
+        <div class="acc-item">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <h5>What should I do if I lost my student ID?</h5>
+            <div class="chev">▾</div>
+          </div>
+          <div class="acc-body">Report the loss immediately via the Submit Request form. A replacement fee may apply. Check the Replacement ID policy for details.</div>
+        </div>
+
+        <div class="acc-item">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <h5>Can I use my student ID for campus dining?</h5>
+            <div class="chev">▾</div>
+          </div>
+          <div class="acc-body">Yes — once activated, your student ID may be used for dining services and on-campus purchases where accepted by the merchant.</div>
+        </div>
+
+        <div class="acc-item">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <h5>How do I update my photo on the student ID?</h5>
+            <div class="chev">▾</div>
+          </div>
+          <div class="acc-body">Use the Submit Request form, choose 'Photo Update', and upload a recent passport-style photo. Follow the imaging guidelines for best results.</div>
+        </div>
+
+        <div class="acc-item">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <h5>What access does my student ID provide?</h5>
+            <div class="chev">▾</div>
+          </div>
+          <div class="acc-body">Student IDs grant access to campus buildings, library services, and student discounts. Specific access rights are assigned by departments.</div>
+        </div>
+
+        <div class="acc-item">
+          <div class="acc-head" onclick="toggleAcc(this)">
+            <h5>How do I check my student ID balance?</h5>
+            <div class="chev">▾</div>
+          </div>
+          <div class="acc-body">Check your balance through the student portal's account page or visit the campus card office for assistance.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional resources -->
+    <section class="resources" aria-labelledby="res-title">
+      <div style="display:flex;gap:12px;align-items:center;">
+        <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--accent-1),#9a7cff);display:grid;place-items:center;color:white;font-weight:700;">📘</div>
+        <div>
+          <h4 id="res-title" style="margin:0;">Additional Resources</h4>
+          <small style="color:var(--muted);">Explore our comprehensive guides and documentation to get the most out of your student portal.</small>
+        </div>
+      </div>
+
+      <div class="res-grid" style="margin-top:10px;">
+        <button class="res-btn">📄 User Guide</button>
+        <button class="res-btn">🎬 Video Tutorials</button>
+        <button class="res-btn">🔒 Privacy Policy</button>
+        <button class="res-btn">⚖️ Terms of Service</button>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-hero" aria-labelledby="cta-title">
+      <h3 id="cta-title">Still Need Help?</h3>
+      <p style="max-width:760px;text-align:center;color:rgba(255,255,255,0.92);margin:0;">Our support team is ready to assist you with any questions or concerns.</p>
+      <div class="cta-row">
+        <button class="btn-light" onclick="location.href='#'">Contact Support</button>
+        <button class="btn-dark" onclick="location.href='#'">Submit a Ticket</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function toggleAcc(el){
+      const item = el.closest('.acc-item');
+      const body = item.querySelector('.acc-body');
+      const open = body.style.display === 'block';
+      // close any open item if you want single-open accordion:
+      document.querySelectorAll('.acc-body').forEach(b => { b.style.display = 'none'; });
+      // toggle current
+      body.style.display = open ? 'none' : 'block';
+    }
+
+    // Optional: open first FAQ by default
+    document.addEventListener('DOMContentLoaded', () => {
+      const first = document.querySelector('.acc-item .acc-body');
+      if(first) first.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
